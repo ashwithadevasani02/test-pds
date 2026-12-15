@@ -90,6 +90,7 @@ export class ChartCardComponent implements AfterViewInit, OnChanges, OnDestroy {
     const option: ChartOption =
       this.type === 'pie'
         ? {
+            color: ['#6d28d9', '#06b6d4', '#f59e0b', '#ec4899', '#22c55e'],
             tooltip: {},
             legend: { bottom: 0 },
             series: [
@@ -101,6 +102,7 @@ export class ChartCardComponent implements AfterViewInit, OnChanges, OnDestroy {
             ],
           }
         : {
+            color: ['#7c3aed'],
             tooltip: {},
             grid: { left: 32, right: 16, top: 24, bottom: 32 },
             xAxis: { type: 'category', data: this.labels },
@@ -110,7 +112,8 @@ export class ChartCardComponent implements AfterViewInit, OnChanges, OnDestroy {
                 type: this.type,
                 data: this.values,
                 smooth: this.type === 'line',
-                areaStyle: this.type === 'line' ? {} : undefined,
+                areaStyle: this.type === 'line' ? { opacity: 0.18 } : undefined,
+                lineStyle: this.type === 'line' ? { width: 4 } : undefined,
               },
             ],
           };
